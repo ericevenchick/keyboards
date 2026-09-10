@@ -7,12 +7,12 @@ units:
   py: ky + 5
   rot: -5
   split: 2.75kx
-  hole_screw: 2.6
+  hole_screw: 1.25
   hole_standoff: 9
   # cutout size in plate for switch, 13.8mm nominal for choc v1
   switch_cutout: 13.8 
   # offset for switch cutouts when FDM printing
-  fdm_offset: -0.1
+  fdm_offset: 0
 points:
   key:
     padding: 1ky
@@ -25,10 +25,12 @@ points:
       columns:
         pinky:
           key:
+            splay: 4
             column_net: P0
         ring:
           key:
-            stagger: 4.85
+            splay: -4
+            stagger: 5
             column_net: P1
         middle:
           key:
