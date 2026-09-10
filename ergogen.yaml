@@ -5,9 +5,9 @@ units:
   ky: cy
   px: kx + 5
   py: ky + 5
-  rot: -5
+  rot: -6
   split: 2.75kx
-  hole_screw: 1.25
+  hole_screw: 1.7
   hole_standoff: 9
   # cutout size in plate for switch, 13.8mm nominal for choc v1
   switch_cutout: 13.8 
@@ -25,15 +25,18 @@ points:
       columns:
         pinky:
           key:
-            splay: 4
+            splay: 6
             column_net: P0
         ring:
           key:
-            splay: -4
+            splay: -2
             stagger: 5
+            spread: 1.025kx
             column_net: P1
         middle:
           key:
+            splay: -4
+            spread: 1.025kx
             stagger: 3.6
             column_net: P2
         index:
