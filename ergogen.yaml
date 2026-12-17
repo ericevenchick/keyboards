@@ -8,7 +8,7 @@ units:
   rot: -6
   split: 2.75kx
   hole_screw: 1.7
-  hole_standoff: 9
+  hole_standoff: 7
   # cutout size in plate for switch, 13.8mm nominal for choc v1
   switch_cutout: 13.8 
   # offset for switch cutouts when FDM printing
@@ -83,11 +83,6 @@ outlines:
     - what: rectangle
       where: true
       bound: false
-      size: [kx-0.5,ky-0.5]
-  keys2:
-    - what: rectangle
-      where: true
-      bound: false
       size: [kx-0.5, ky-0.5]
     - what: rectangle
       where:
@@ -104,7 +99,7 @@ outlines:
       where: true
       bound: false
       size: [switch_cutout + fdm_offset, switch_cutout + fdm_offset]
-  outline:
+  plate_outline:
     - what: polygon
       operation: stack
       points:
@@ -130,7 +125,7 @@ outlines:
           shift: [-0.5px,-0.5py]  
       fillet: 5     
   board:
-    - name: outline
+    - name: plate_outline
     - what: circle
       where:
         ref: matrix_middle_bottom
@@ -155,12 +150,13 @@ outlines:
         shift: [0, 18]
       radius: hole_standoff
       operation: subtract
+      expand: -1.75
   layout:
-    - name: outline
+    - name: plate_outline
     - operation: subtract
-      name: keys2
+      name: keys
   plate:
-    - name: outline
+    - name: plate_outline
     - operation: subtract
       name: switches
     - what: circle
