@@ -1,0 +1,57 @@
+meta:
+  engine: 4.1.0
+units:
+  # Same 1u Choc V1 keycap envelope and switch cutout as Uni34.
+  kx: cx
+  ky: cy
+  cap_width: kx - 0.5
+  cap_height: ky - 0.5
+  switch_cutout: 13.8
+  fdm_offset: 0
+  pitch_x: kx + 1
+  pitch_y: ky + 1
+  plate_width: 2 * pitch_x + kx + 5
+  plate_height: 2 * pitch_y + ky + 5
+points:
+  key:
+    spread: pitch_x
+    padding: pitch_y
+    width: cap_width
+    height: cap_height
+  zones:
+    matrix:
+      anchor:
+        shift: [-pitch_x, -pitch_y]
+      columns:
+        left:
+        center:
+        right:
+      rows:
+        bottom:
+        middle:
+        top:
+outlines:
+  keys:
+    - what: rectangle
+      where: true
+      bound: false
+      size: [cap_width, cap_height]
+  switches:
+    - what: rectangle
+      where: true
+      bound: false
+      size: [switch_cutout + fdm_offset, switch_cutout + fdm_offset]
+  plate_outline:
+    - what: rectangle
+      where:
+        ref: matrix_center_middle
+      size: [plate_width, plate_height]
+      corner: 4
+  layout:
+    - name: plate_outline
+    - name: keys
+      operation: subtract
+  plate:
+    - name: plate_outline
+    - name: switches
+      operation: subtract
